@@ -24,7 +24,7 @@ function getWorkspaceNames({
       `${path.resolve(repositoryDirectory)}:/github/workspace/__repo__`,
       "--workdir",
       "/github/workspace/__repo__",
-      "getsentry/craft:latest",
+      "ghcr.io/getsentry/craft:stable",
       "workspace",
       "list",
     ],

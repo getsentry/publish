@@ -366,7 +366,7 @@ jobs:
           echo "issue_state_file=$issue_state_file" >> "$GITHUB_OUTPUT"
           echo "Wrote state file: $state_file"
 
-      - uses: docker://getsentry/craft:latest
+      - uses: docker://ghcr.io/getsentry/craft:stable
         name: Publish using Craft
         id: craft-publish
         with:

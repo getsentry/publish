@@ -19,7 +19,7 @@ function getWorkflow() {
 function getSetTargetsScript() {
   const workflow = getWorkflow();
   const section = workflow.match(
-    / {6}- name: Set targets[\s\S]*? {8}run: \|\n(?<script>[\s\S]*?)\n {6}- uses: docker:\/\/getsentry\/craft:latest/
+    / {6}- name: Set targets[\s\S]*? {8}run: \|\n(?<script>[\s\S]*?)\n {6}- uses: docker:\/\/ghcr\.io\/getsentry\/craft:stable/
   );
   if (!section?.groups?.script) {
     throw new Error("Missing Set targets workflow script");

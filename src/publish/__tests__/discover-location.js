@@ -61,7 +61,7 @@ test("discovers exact workspace paths using the released Craft image", () => {
   ).toEqual({ path: ".", workspace: "packages/CLI" });
   expect(execFile).toHaveBeenCalledWith(
     "docker",
-    expect.arrayContaining(["getsentry/craft:latest", "workspace", "list"]),
+    expect.arrayContaining(["ghcr.io/getsentry/craft:stable", "workspace", "list"]),
     { encoding: "utf8" }
   );
 });

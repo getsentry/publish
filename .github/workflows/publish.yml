@@ -13,8 +13,8 @@ permissions:
   contents: read
   issues: write
   packages: write
-  # Lets Craft targets such as mcp-registry authenticate with GitHub OIDC
-  # instead of a long-lived secret.
+  # Lets Craft targets such as mcp-registry, and the CI poller app token,
+  # authenticate with GitHub OIDC instead of a long-lived secret.
   id-token: write
 
 jobs:
@@ -182,10 +182,9 @@ jobs:
       - name: Get poller app token
         id: poller-token
         continue-on-error: true
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.CI_POLLER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CI_POLLER_APP_PRIVATE_KEY }}
 
       - name: Enable cron poller
         if: steps.poller-token.outcome == 'success'

@@ -30,6 +30,6 @@
   "dependencies": {
     "@actions/core": "^2.0.0",
     "@actions/github": "^7.0.0",
-    "@sentry/node": "^10.78.2"
+    "@sentry/node": "^11.29.0"
   }
 }

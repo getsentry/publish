@@ -153,6 +153,9 @@ async function reportSession({ details, inputs }) {
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
     release,
+    // Group issues by message. All messages come from the same line, so stack
+    // traces would put every repo and status in one issue.
+    attachStacktrace: false,
   });
 
   Sentry.withScope((scope) => {

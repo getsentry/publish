@@ -153,9 +153,6 @@ async function reportSession({ details, inputs }) {
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
     release,
-    // Group issues by message. All messages come from the same line, so stack
-    // traces would put every repo and status in one issue.
-    attachStacktrace: false,
   });
 
   Sentry.withScope((scope) => {
@@ -165,7 +162,12 @@ async function reportSession({ details, inputs }) {
       inputs,
     });
 
-    Sentry.captureMessage(sentryInfo.message, sentryInfo.severity);
+    // Unlike captureMessage, captureEvent adds no stack trace. It would be the
+    // same for every repo and status, and Sentry would group them in one issue.
+    Sentry.captureEvent({
+      message: sentryInfo.message,
+      level: sentryInfo.severity,
+    });
 
     Sentry.startSession({ status: sentryInfo.status });
     Sentry.endSession();

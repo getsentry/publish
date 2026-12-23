@@ -13,6 +13,9 @@ on:
 permissions:
   contents: read
   issues: read
+  # Lets the CI poller app token come from a workload federation policy
+  # instead of a stored private key.
+  id-token: write
 
 jobs:
   check-ci:
@@ -369,10 +372,9 @@ jobs:
       - name: Get poller app token
         if: always()
         id: poller-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.CI_POLLER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CI_POLLER_APP_PRIVATE_KEY }}
 
       - name: Sync poller variable with pending issue state
         if: always() && steps.poller-token.outcome == 'success'
